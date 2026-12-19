@@ -27,8 +27,6 @@ let package = Package(
             dependencies: [
                 "FastClusterWrapper",
                 "MachTaskSelfWrapper",
-                // The prebuilt xcframework has no visionOS or tvOS slice.
-                .target(name: "NemoTextProcessing", condition: .when(platforms: [.macOS, .iOS, .macCatalyst])),
                 "LuxTtsG2pResources",
             ],
             path: "Sources/FluidAudio",
@@ -46,17 +44,6 @@ let package = Package(
                 // Keep .process: .copy of a Resources-named directory breaks Apple code signing on iOS.
                 .process("Resources")
             ]
-        ),
-        // Byte-exact NeMo text normalization (FST engine, all 7 languages).
-        // Prebuilt xcframework from FluidInference/text-processing-rs v0.3.4
-        // (macOS, iOS, iOS Simulator and Mac Catalyst slices).
-        // Always linked on tools < 6.2; Package@swift-6.2.swift exposes it as
-        // the opt-out `NemoTextProcessing` trait (#880, #888).
-        .binaryTarget(
-            name: "NemoTextProcessing",
-            url:
-                "https://github.com/FluidInference/text-processing-rs/releases/download/v0.3.4/NemoTextProcessing.xcframework.zip",
-            checksum: "fdfebc5ce0938624435aa217d5425394f0b946cc0dd47bd01b66917e671be851"
         ),
         .target(
             name: "FastClusterWrapper",
