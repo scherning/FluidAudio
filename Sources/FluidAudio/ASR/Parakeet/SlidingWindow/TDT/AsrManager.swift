@@ -300,14 +300,17 @@ public actor AsrManager {
         Task { await sharedMLArrayCache.clear() }
     }
 
-    public func cleanup() {
+    public func cleanup() async {
         asrModels = nil
         preprocessorModel = nil
         encoderModel = nil
         encoderLadder = []
         decoderModel = nil
         jointModel = nil
-        Task { await sharedMLArrayCache.clear() }
+        vocabulary = [:]
+        punctuationTokenIds = Set(ASRConstants.punctuationTokens)
+        customVocabularyTerms = []
+        await sharedMLArrayCache.clear()
         logger.info("AsrManager resources cleaned up")
     }
 
